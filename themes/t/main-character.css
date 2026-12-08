@@ -1,5 +1,0 @@
-/* Kabu theme: Main Character */
-:root{--font-display:'Unbounded', 'Archivo Black', 'Arial Black', system-ui, sans-serif;--bw:2px;--bw-cover:3px;--tilt:-3deg;--display-weight:800;--radius:20px;--shadow:6px 6px 0 var(--pop);--hover-shadow:3px 3px 0 var(--ink)}
-:root,:root[data-mode="light"]{color-scheme:light;--bg:#FAFAF5;--surface:#FFFFFF;--ink:#141414;--muted:#55554F;--line:#E4E4DC;--accent:#C8F135;--accent-ink:#141414;--pop:#FF5A1F;--pop-ink:#141414}
-:root[data-mode="dark"]{color-scheme:dark;--bg:#141414;--surface:#1F1F1F;--ink:#F5F5F0;--muted:#B8B8B0;--line:#333333;--accent:#C8F135;--accent-ink:#141414;--pop:#FF5A1F;--pop-ink:#141414}
-@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#141414;--surface:#1F1F1F;--ink:#F5F5F0;--muted:#B8B8B0;--line:#333333;--accent:#C8F135;--accent-ink:#141414;--pop:#FF5A1F;--pop-ink:#141414}}

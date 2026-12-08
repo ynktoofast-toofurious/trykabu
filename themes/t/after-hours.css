@@ -1,5 +1,0 @@
-/* Kabu theme: After Hours */
-:root{--font-display:'Fraunces', Georgia, 'Times New Roman', serif;--bw:1.5px;--bw-cover:0px;--tilt:0deg;--display-weight:600;--radius:22px;--shadow:0 22px 48px -26px color-mix(in srgb, var(--ink) 60%, transparent);--hover-shadow:0 10px 22px -12px color-mix(in srgb, var(--ink) 55%, transparent)}
-:root,:root[data-mode="light"]{color-scheme:light;--bg:#F4F2EA;--surface:#FFFFFF;--ink:#0F1A33;--muted:#4A5470;--line:#E0DCCB;--accent:#0F1A33;--accent-ink:#F2C14E;--pop:#F2C14E;--pop-ink:#0F1A33}
-:root[data-mode="dark"]{color-scheme:dark;--bg:#0A1226;--surface:#121D38;--ink:#F3EFE2;--muted:#B7B2A0;--line:#24304F;--accent:#F2C14E;--accent-ink:#0A1226;--pop:#6C8CFF;--pop-ink:#0A1226}
-@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#0A1226;--surface:#121D38;--ink:#F3EFE2;--muted:#B7B2A0;--line:#24304F;--accent:#F2C14E;--accent-ink:#0A1226;--pop:#6C8CFF;--pop-ink:#0A1226}}

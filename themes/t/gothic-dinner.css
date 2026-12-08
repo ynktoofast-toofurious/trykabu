@@ -1,5 +1,0 @@
-/* Kabu theme: Gothic Dinner */
-:root{--font-display:'Fraunces', Georgia, 'Times New Roman', serif;--bw:1.5px;--bw-cover:0px;--tilt:0deg;--display-weight:600;--radius:22px;--shadow:0 22px 48px -26px color-mix(in srgb, var(--ink) 60%, transparent);--hover-shadow:0 10px 22px -12px color-mix(in srgb, var(--ink) 55%, transparent)}
-:root,:root[data-mode="light"]{color-scheme:light;--bg:#F3EFEF;--surface:#FFFFFF;--ink:#120A0A;--muted:#5A4C4C;--line:#DED4D4;--accent:#120A0A;--accent-ink:#F3EFEF;--pop:#8B0000;--pop-ink:#FFFFFF}
-:root[data-mode="dark"]{color-scheme:dark;--bg:#0B0707;--surface:#160E0E;--ink:#EFE6E6;--muted:#B5A6A6;--line:#2E2020;--accent:#B3001B;--accent-ink:#FFFFFF;--pop:#EFE6E6;--pop-ink:#0B0707}
-@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#0B0707;--surface:#160E0E;--ink:#EFE6E6;--muted:#B5A6A6;--line:#2E2020;--accent:#B3001B;--accent-ink:#FFFFFF;--pop:#EFE6E6;--pop-ink:#0B0707}}

@@ -1,5 +1,0 @@
-/* Kabu theme: Coastal */
-:root{--font-display:'Fraunces', Georgia, 'Times New Roman', serif;--bw:1.5px;--bw-cover:0px;--tilt:0deg;--display-weight:600;--radius:22px;--shadow:0 22px 48px -26px color-mix(in srgb, var(--ink) 60%, transparent);--hover-shadow:0 10px 22px -12px color-mix(in srgb, var(--ink) 55%, transparent)}
-:root,:root[data-mode="light"]{color-scheme:light;--bg:#F1F7F9;--surface:#FFFFFF;--ink:#0E2A33;--muted:#45626B;--line:#D3E4E9;--accent:#0B6E89;--accent-ink:#FFFFFF;--pop:#F6E27F;--pop-ink:#0E2A33}
-:root[data-mode="dark"]{color-scheme:dark;--bg:#08191F;--surface:#0F252D;--ink:#E9F5F8;--muted:#A6C3CB;--line:#1F3E48;--accent:#4FC3E0;--accent-ink:#08191F;--pop:#F6E27F;--pop-ink:#08191F}
-@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#08191F;--surface:#0F252D;--ink:#E9F5F8;--muted:#A6C3CB;--line:#1F3E48;--accent:#4FC3E0;--accent-ink:#08191F;--pop:#F6E27F;--pop-ink:#08191F}}

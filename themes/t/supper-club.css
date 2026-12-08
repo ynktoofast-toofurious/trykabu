@@ -1,5 +1,0 @@
-/* Kabu theme: Supper Club */
-:root{--font-display:'Fraunces', Georgia, 'Times New Roman', serif;--bw:1.5px;--bw-cover:0px;--tilt:0deg;--display-weight:600;--radius:22px;--shadow:0 22px 48px -26px color-mix(in srgb, var(--ink) 60%, transparent);--hover-shadow:0 10px 22px -12px color-mix(in srgb, var(--ink) 55%, transparent)}
-:root,:root[data-mode="light"]{color-scheme:light;--bg:#FFF8EC;--surface:#FFFFFF;--ink:#3B0D1C;--muted:#7A4A4F;--line:#EAD9C4;--accent:#C2341C;--accent-ink:#FFFFFF;--pop:#FFD966;--pop-ink:#3B0D1C}
-:root[data-mode="dark"]{color-scheme:dark;--bg:#1C0A10;--surface:#2A121A;--ink:#FFF3E4;--muted:#D4B4B8;--line:#44242D;--accent:#F0674A;--accent-ink:#1C0A10;--pop:#FFD966;--pop-ink:#1C0A10}
-@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#1C0A10;--surface:#2A121A;--ink:#FFF3E4;--muted:#D4B4B8;--line:#44242D;--accent:#F0674A;--accent-ink:#1C0A10;--pop:#FFD966;--pop-ink:#1C0A10}}

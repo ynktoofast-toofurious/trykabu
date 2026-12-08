@@ -1,5 +1,0 @@
-/* Kabu theme: Matcha */
-:root{--font-display:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Varela Round', system-ui, sans-serif;--bw:1.5px;--bw-cover:0px;--tilt:0deg;--display-weight:600;--radius:22px;--shadow:0 22px 48px -26px color-mix(in srgb, var(--ink) 60%, transparent);--hover-shadow:0 10px 22px -12px color-mix(in srgb, var(--ink) 55%, transparent)}
-:root,:root[data-mode="light"]{color-scheme:light;--bg:#F3F7EC;--surface:#FFFFFF;--ink:#1E2A14;--muted:#4F5E43;--line:#DCE6CF;--accent:#4A7326;--accent-ink:#FFFFFF;--pop:#F2C4C8;--pop-ink:#1E2A14}
-:root[data-mode="dark"]{color-scheme:dark;--bg:#12190C;--surface:#1C2615;--ink:#EEF4E6;--muted:#B3C2A3;--line:#304025;--accent:#9CCB6B;--accent-ink:#12190C;--pop:#F2C4C8;--pop-ink:#12190C}
-@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#12190C;--surface:#1C2615;--ink:#EEF4E6;--muted:#B3C2A3;--line:#304025;--accent:#9CCB6B;--accent-ink:#12190C;--pop:#F2C4C8;--pop-ink:#12190C}}

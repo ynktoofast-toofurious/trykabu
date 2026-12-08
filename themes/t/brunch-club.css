@@ -1,5 +1,0 @@
-/* Kabu theme: Brunch Club */
-:root{--font-display:'Fraunces', Georgia, 'Times New Roman', serif;--bw:1.5px;--bw-cover:0px;--tilt:0deg;--display-weight:600;--radius:22px;--shadow:0 22px 48px -26px color-mix(in srgb, var(--ink) 60%, transparent);--hover-shadow:0 10px 22px -12px color-mix(in srgb, var(--ink) 55%, transparent)}
-:root,:root[data-mode="light"]{color-scheme:light;--bg:#FFF8E1;--surface:#FFFFFF;--ink:#2B1A07;--muted:#6A5536;--line:#F2E3B8;--accent:#FFC93C;--accent-ink:#2B1A07;--pop:#C21F35;--pop-ink:#FFFFFF}
-:root[data-mode="dark"]{color-scheme:dark;--bg:#1F1606;--surface:#2B200C;--ink:#FFF6DC;--muted:#D9C79A;--line:#463718;--accent:#FFC93C;--accent-ink:#1F1606;--pop:#FF5A6E;--pop-ink:#1F1606}
-@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#1F1606;--surface:#2B200C;--ink:#FFF6DC;--muted:#D9C79A;--line:#463718;--accent:#FFC93C;--accent-ink:#1F1606;--pop:#FF5A6E;--pop-ink:#1F1606}}

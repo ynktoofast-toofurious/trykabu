@@ -1,0 +1,7 @@
+@font-face { font-family: 'Soon'; src: url('/soon.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light dark; --bg: #FFF8EC; --ink: #3B0D1C; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1C0A10; --ink: #FFF3E4; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+h1 { margin: 0; font: 600 clamp(2.2rem, 9vw, 4.5rem)/1.1 'Soon', Georgia, serif; letter-spacing: -0.01em; text-align: center; }
