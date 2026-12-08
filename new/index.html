@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-static data-mode="system">
+<html lang="en" data-static data-next-concept data-mode="system">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../themes/catalog.css">
 <link rel="stylesheet" href="../themes/t/supper-club.css" id="theme-css">
 <script src="../assets/boot.js"></script>
-<script src="../assets/static/planner.js" type="module"></script>
+<script src="../assets/next/planner.js" type="module"></script>
 <script src="../assets/app.js" type="module"></script>
 </head>
 <body data-pattern="none">
@@ -102,8 +102,14 @@
     <fieldset class="wiz-step card" data-step data-name="The where"  >
   <legend class="wiz-q" tabindex="-1" data-q-brunch="Where are you having brunch?" data-q-lunch="Where are you having lunch?" data-q-dinner="Where are you eating?" data-q-night-out="Where are you meeting?" data-q-other="Where is it?">Where are you eating?</legend>
   <p class="wiz-sub" >A restaurant, a rooftop, someone&#39;s kitchen. The city sets the tax.</p>
-  
-      <label class="field wiz-field"><span class="sr-only">Venue</span><input name="venueName" required maxlength="80" value="" placeholder="Osteria Nove" enterkeyhint="next"></label>
+  <div class="stack venue-search" data-venue-search>
+      <label class="field wiz-field"><span class="sr-only">Find the place</span><input type="search" maxlength="80" placeholder="Search for a place" autocomplete="off" enterkeyhint="search"></label>
+      <ul class="list venue-results" data-venue-results aria-live="polite"></ul>
+      <div class="venue-picked" data-venue-picked hidden></div>
+      <div><button type="button" class="btn-link" data-venue-type>Type it in myself</button></div>
+      <p class="hint">Preview: search only knows a few made-up places. For a real table, type it in.</p>
+    </div>
+    <div class="stack" data-venue-manual hidden><label class="field wiz-field"><span class="sr-only">Venue</span><input name="venueName" required maxlength="80" value="" placeholder="Osteria Nove" enterkeyhint="next"></label>
       <div class="grid-where">
         <label class="field"><span>City</span><input name="venueCity" required maxlength="60" value="" placeholder="Chicago" autocomplete="address-level2" enterkeyhint="next"></label>
         <label class="field"><span>State</span><select name="venueState" required autocomplete="address-level1">
@@ -113,7 +119,12 @@
         </select></label>
         <label class="field"><span>ZIP <small>(optional)</small></span><input name="venueZip" maxlength="10" value="" inputmode="numeric" autocomplete="postal-code" placeholder="60607"></label>
       </div>
-      <label class="field"><span>Street address <small>(optional)</small></span><input name="venueAddress" maxlength="160" value="" autocomplete="street-address" enterkeyhint="next"></label>
+      <label class="field"><span>Street address <small>(optional)</small></span><input name="venueAddress" maxlength="160" value="" autocomplete="street-address" enterkeyhint="next"></label></div>
+</fieldset>
+    <fieldset class="wiz-step card" data-step data-name="The menu" data-next="Skip for now" >
+  <legend class="wiz-q" tabindex="-1">Got the menu?</legend>
+  <p class="wiz-sub" >Snap it or upload a screenshot. We&#39;ll read it and dress it up for your party.</p>
+  <div class="stack" data-menu-box></div>
 </fieldset>
     <fieldset class="wiz-step card" data-step data-name="The table" data-next="Pick a vibe" >
   <legend class="wiz-q" tabindex="-1">How many seats at the table?</legend>
@@ -126,10 +137,16 @@
       </div>
       <div class="wiz-chips" data-chips="capacity"  hidden><button type="button" class="chip-btn" data-fill="4" aria-pressed="false" >4 seats</button><button type="button" class="chip-btn" data-fill="6" aria-pressed="false" >6 seats</button><button type="button" class="chip-btn" data-fill="8" aria-pressed="false" >8 seats</button><button type="button" class="chip-btn" data-fill="10" aria-pressed="false" >10 seats</button><button type="button" class="chip-btn" data-fill="12" aria-pressed="false" >12 seats</button><button type="button" class="chip-btn" data-fill="16" aria-pressed="false" >16 seats</button></div>
 </fieldset>
-    <fieldset class="wiz-step card" data-step data-name="The vibe" data-next="One last question" >
+    <fieldset class="wiz-step card" data-step data-name="The vibe" data-next="Next" >
   <legend class="wiz-q" tabindex="-1">Pick the vibe</legend>
-  <p class="wiz-sub" >Tap a style and watch this page change.</p>
-  <fieldset class="theme-picker" data-theme-picker>
+  <p class="wiz-sub" >It&#39;s your party. Set the tone.</p>
+  <div class="field"><span id="tone-q">How should the invite sound?</span>
+      <div class="choice-grid tone-grid" role="radiogroup" aria-labelledby="tone-q"><label class="choice-card"><input type="radio" name="tone" value="playful" data-short="Playful" checked>
+        <span class="choice-title">Playful</span><span class="choice-text">Warm and a little cheeky</span><span class="tone-says">“Look at you. You&#39;re all set.”</span></label><label class="choice-card"><input type="radio" name="tone" value="lowkey" data-short="Low-key" >
+        <span class="choice-title">Low-key</span><span class="choice-text">Short, dry, no fuss</span><span class="tone-says">“Good to go. Don&#39;t be late.”</span></label><label class="choice-card"><input type="radio" name="tone" value="polished" data-short="Polished" >
+        <span class="choice-title">Polished</span><span class="choice-text">For work and formal dinners</span><span class="tone-says">“Thank you. Your seat is confirmed.”</span></label></div></div>
+    <p class="tone-next">And how should it look?</p>
+    <fieldset class="theme-picker" data-theme-picker>
     <legend class="sr-only">Pick the vibe</legend>
     <p class="hint">Your guests see this theme on the invite. It works in light and dark mode.</p>
     <div class="theme-grid">
@@ -240,28 +257,30 @@
   </fieldset>
 </fieldset>
     <fieldset class="wiz-step card" data-step data-name="The bill"  >
-  <legend class="wiz-q" tabindex="-1">Last question: should Kabu handle the bill?</legend>
-  <p class="wiz-sub" >Afterwards you tap who had what, and Kabu works out tax, tip and everyone&#39;s share. Or keep it to RSVPs: you can switch it on later.</p>
-  
-      <div class="choice-grid" role="radiogroup" aria-label="Bill splitting">
-        <label class="choice-card"><input type="radio" name="billing" value="split" >
-          <span class="choice-title">Yes, split it</span><span class="choice-text">Who had what, tax from the venue, tip and one-tap pay links.</span></label>
-        <label class="choice-card"><input type="radio" name="billing" value="off" >
-          <span class="choice-title">No, just the invite</span><span class="choice-text">RSVPs and who's coming. Everyone sorts the bill at the table.</span></label>
+  <legend class="wiz-q" tabindex="-1">When the check comes, who does the math?</legend>
+  <p class="wiz-sub" >There&#39;s no bill yet, so nothing to pay. You can change your mind anytime.</p>
+  <div class="choice-grid" role="radiogroup" aria-label="When the check comes">
+        <label class="choice-card"><input type="radio" name="billing" value="split" data-short="Kabu does the math" data-error="Pick one. You can change it later.">
+          <span class="choice-title">Kabu does</span><span class="choice-text">Everyone pays for what they had.</span>
+          <span class="choice-steps">
+            <span><b>Before</b> Guests peek at the menu. They can chip in early if they like.</span>
+            <span><b>At the table</b> Order what you want. You get the check.</span>
+            <span><b>After</b> You tap who had what. Kabu works out each person's part.</span>
+          </span></label>
+        <label class="choice-card"><input type="radio" name="billing" value="off" data-short="Sorting it out there" data-error="Pick one. You can change it later.">
+          <span class="choice-title">We do, at the table</span><span class="choice-text">Just the invite, the menu and who's coming. Kabu stays out of the money.</span></label>
       </div>
-</fieldset>
-    <fieldset class="wiz-step card" data-step data-name="Tax and tip"  data-when="billing:split">
-  <legend class="wiz-q" tabindex="-1">Tax and tip</legend>
-  <p class="wiz-sub" >So everyone&#39;s share comes out exact.</p>
-  
-      <p class="tax-note" data-tax-note aria-live="polite">Leave tax empty and we'll use the rate for the venue's city.</p>
-      <div class="grid-2">
+      <div class="stack" data-tax-ask hidden>
+        <div><button type="button" class="btn-link" data-tax-open>Want to chime in on tax and tip? ;)</button></div>
+        <div class="stack" data-tax-box hidden><p class="tax-note" data-tax-note aria-live="polite">Leave tax empty and we'll use the rate for the venue's city.</p> <div class="grid-2">
         <label class="field"><span>Sales tax %</span><input name="tax" value="" inputmode="decimal" placeholder="From the venue"></label>
         <label class="field"><span>Tip %</span><input name="tip" required value="20" inputmode="decimal"></label>
       </div>
       <div class="wiz-chips" data-chips="tip"  hidden><button type="button" class="chip-btn" data-fill="15" aria-pressed="false" aria-label="Tip 15 percent">15% tip</button><button type="button" class="chip-btn" data-fill="18" aria-pressed="false" aria-label="Tip 18 percent">18% tip</button><button type="button" class="chip-btn" data-fill="20" aria-pressed="false" aria-label="Tip 20 percent">20% tip</button><button type="button" class="chip-btn" data-fill="22" aria-pressed="false" aria-label="Tip 22 percent">22% tip</button></div>
-      <p class="hint">Big tables often get an automatic tip. It's included in everyone's share, so you never cover it alone. The final split always uses the tax printed on the receipt.</p>
+      <p class="hint">Big tables often get an automatic tip. It's included in everyone's share, so you never cover it alone. The final split always uses the tax printed on the receipt.</p></div>
+      </div>
 </fieldset>
+    
     <fieldset class="wiz-step card" data-step data-name="All set"  >
   <legend class="wiz-q" tabindex="-1">Ready to send the invite?</legend>
   <p class="wiz-sub" >We&#39;ll save everyone a seat.</p>
@@ -277,6 +296,7 @@
   </form>
 </section>
 </main>
-<footer class="site-footer wrap"><p>Kabu never holds your money. Guests pay the host directly.</p><p class="foot-links"><a href="../help/">Help</a> <a href="../terms/">Terms</a> <a href="../privacy/">Privacy</a></p></footer>
+<footer class="site-footer wrap"><p>Kabu never holds your money. Guests pay the host directly.</p><p class="foot-links"><a href="../host/">Your tables</a> <a href="../me/">Your profile</a> <a href="../help/">Help</a> <a href="../terms/">Terms</a> <a href="../privacy/">Privacy</a></p></footer>
+<a class="preview-pill" href="../tour/">Preview</a>
 </body>
 </html>

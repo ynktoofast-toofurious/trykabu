@@ -70,6 +70,7 @@ import { allocate, percentOf, splitEvenly, sum } from './money.js';
 
 
 
+
 /** Guests who are eating: everyone who said yes, plus the host. Deterministic order. */
 export function diners(guests                  )          {
   return guests

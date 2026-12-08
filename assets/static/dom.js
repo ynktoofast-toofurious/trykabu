@@ -1,5 +1,6 @@
 // GitHub Pages edition: small shared helpers. Same rules as app.js: no innerHTML, no third-party code.
 // These files run from /assets/static/; scripts/export-static.ts publishes src/core next door as /assets/core/*.js.
+import { calendarFile } from '../core/share.js';
 import { resolveTheme, themeCss } from '../core/themes.js';
 
 export const root = new URL('../../', import.meta.url);
@@ -62,6 +63,20 @@ export async function copy(text, status) {
   } catch {
     status.textContent = "Couldn't copy. Allow copying for this site and try again.";
   }
+}
+
+export function calendarButton(plan) {
+  return h('button', {
+    type: 'button', class: 'btn btn-ghost',
+    onclick: () => {
+      const url = URL.createObjectURL(new Blob([calendarFile(plan, Date.now())], { type: 'text/calendar' }));
+      const a = h('a', { href: url, download: 'invite.ics' });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    },
+  }, 'Add to calendar');
 }
 
 export function cover(plan, kicker, when, where, extra) {

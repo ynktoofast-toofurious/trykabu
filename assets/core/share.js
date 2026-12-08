@@ -13,7 +13,7 @@ import { isUsState, lookupTax } from './tax.js';
 import { cleanHandle, formatWhen, isLocalDateTime, isValidTimezone, payLinks } from './text.js';
 import { getTheme, isValidCustomTheme } from './themes.js';
 
-import { arr, bool, enumOf, int, nullable, obj, str,             } from './validate.js';
+import { arr, bool, enumOf, int, nullable, obj, str, withDefault,             } from './validate.js';
 
 // ---------- shapes ----------
 
@@ -49,7 +49,9 @@ import { arr, bool, enumOf, int, nullable, obj, str,             } from './valid
 
 
 
+
 /** One line of the bill. `who` shares it evenly; nobody means it is unclaimed. */
+
 
 
 
@@ -138,16 +140,18 @@ const handles                     = {
   },
 };
 
+const treats = arr(obj({ guestId: personId, cents: int({ min: 1, max: 9_999_999 }) }), { max: MAX_GUESTS });
 const tableSchema                    = obj({
   plan: planSchema,
   taxRate: int({ min: 0, max: 30_000 }),
   tipRate: int({ min: 0, max: 50_000 }),
   taxSource: line(0, 120),
-  guests: arr(obj({ id: personId, name: line(1, 40), rsvp: enumOf              (['yes', 'no']), paid: bool() }), { max: MAX_GUESTS }),
+  guests: arr(obj({ id: personId, name: line(1, 40), rsvp: enumOf              (['yes', 'no']), paid: bool(), early: withDefault(int({ min: 0, max: 9_999_999 }), 0) }), { max: MAX_GUESTS }),
   items: arr(obj({ id: str({ pattern: /^[a-z0-9-]{4,24}$/ }), name: line(1, 80), cents: int({ min: 0, max: 9_999_999 }), who: arr(str({ pattern: /^(host|[gm]-[a-z0-9]{4,20})$/ }), { max: MAX_GUESTS + 1 }) }), { max: MAX_ITEMS }),
   taxCents: nullable(int({ min: 0, max: MAX_CENTS })),
   tipCents: nullable(int({ min: 0, max: MAX_CENTS })),
   cover,
+  treats: { parse: (input, path) => (input === undefined ? { ok: true, value: [] } : treats.parse(input, path)) },
   unclaimed: enumOf                 (['split_evenly', 'host_covers']),
   handles,
 });
@@ -225,7 +229,7 @@ export function tableFromForm(f                 , id        , fallbackTz        
         venueName: v.venueName, venueAddress: v.venueAddress, venueCity: v.venueCity, venueState: v.venueState, capacity: v.capacity, themeId: theme.themeId, customTheme: theme.customTheme,
       },
       taxRate: tax.taxRate, tipRate: bill.value.tipRate, taxSource: tax.taxSource,
-      guests: [], items: [], taxCents: null, tipCents: null, cover: { mode: 'none' }, unclaimed: 'split_evenly', handles: {},
+      guests: [], items: [], taxCents: null, tipCents: null, cover: { mode: 'none' }, treats: [], unclaimed: 'split_evenly', handles: {},
     },
   };
 }
@@ -254,7 +258,7 @@ export function applyReply(t           , r       )          {
     return true;
   }
   if (t.guests.length >= MAX_GUESTS) return false;
-  t.guests.push({ id: r.guestId, name: r.name, rsvp: r.rsvp, paid: false });
+  t.guests.push({ id: r.guestId, name: r.name, rsvp: r.rsvp, paid: false, early: 0 });
   return true;
 }
 
@@ -267,6 +271,7 @@ export function removeGuest(t           , id        )       {
   t.guests = t.guests.filter((g) => g.id !== id);
   for (const item of t.items) item.who = item.who.filter((w) => w !== id);
   if (t.cover.mode === 'guest' && t.cover.guestId === id) t.cover = { mode: 'none' };
+  t.treats = t.treats.filter((x) => x.guestId !== id);
 }
 
 /** The host plus everyone who said yes. */
@@ -274,11 +279,31 @@ export function seated(t           )                                      {
   return [{ id: HOST_ID, name: t.plan.hostName }, ...t.guests.filter((g) => g.rsvp === 'yes').map((g) => ({ id: g.id, name: g.name }))];
 }
 
+/**
+ * Guests who chose to pay some of the host's own meal: it moves from the host to them, first come, first served. Never more
+ * than they promised, never more than the host's own part, and nobody else's share changes.
+ */
+function addTreats(t           , l        )         {
+  let left = l.lines.find((x) => x.isHost)?.grossCents ?? 0;
+  for (const x of t.treats) {
+    const line = l.lines.find((y) => y.guestId === x.guestId && !y.isHost);
+    const cents = line ? Math.min(x.cents, left) : 0;
+    if (!line || !cents) continue;
+    left -= cents;
+    line.treatCents = (line.treatCents ?? 0) + cents;
+    line.owesCents += cents;
+    l.collectCents += cents;
+    l.hostNetCents -= cents;
+  }
+  l.balanced = l.collectCents + l.hostNetCents === l.billTotalCents;
+  return l;
+}
+
 /** The same split engine as the full app. Every bill line is an order shared by whoever had it. */
 export function tableLedger(t           )         {
   const eventId = t.plan.id;
   const at = (i        ) => `2000-01-01T00:00:${String(i).padStart(2, '0')}.000Z`;
-  return computeLedger({
+  return addTreats(t, computeLedger({
     guests: [
       { id: HOST_ID, eventId, name: t.plan.hostName, rsvp: 'yes', isHost: true, joinedAt: '1999-12-31T00:00:00.000Z' },
       ...t.guests.map((g, i) => ({ id: g.id, eventId, name: g.name, rsvp: g.rsvp, isHost: false, joinedAt: at(i) })),
@@ -291,7 +316,7 @@ export function tableLedger(t           )         {
     actualTipCents: t.tipCents,
     secretCover: t.cover,
     unclaimedPolicy: t.unclaimed,
-  });
+  }));
 }
 
 // ---------- words ----------
@@ -305,19 +330,30 @@ export const nudgeMessage = (p      , link        )         => `${p.title} is ${
 export const replyMessage = (p      , r       , link        )         =>
   `${r.rsvp === 'yes' ? `I'm in for ${p.title}!` : `I can't make ${p.title}.`} ${r.name}\n${p.hostName}, tap to ${r.rsvp === 'yes' ? 'add me to your table' : 'update your table'}: ${link}`;
 
+/** What a guest already sent the host, before the bill. */
+export const earlyFor = (t           , guestId        )        => t.guests.find((g) => g.id === guestId)?.early ?? 0;
+
 /** What the host sends one guest: the number, every line behind it, and ways to pay. Nothing about anyone else's share. */
 export function shareMessage(t           , l            )         {
   const p = t.plan;
+  const early = earlyFor(t, l.guestId);
+  const left = l.owesCents - early;
+  const back = left < 0 ? ` You chipped in ${formatMoney(early)}, so ${p.hostName} owes you ${formatMoney(-left)} back.` : '';
   if (l.owesCents === 0) {
-    return l.coveredCents > 0 ? `${p.title}: tonight's on ${p.hostName}. You don't owe anything.` : `${p.title}: you don't owe anything.`;
+    return `${l.coveredCents > 0 ? `${p.title}: tonight's on ${p.hostName}. You don't owe anything.` : `${p.title}: you don't owe anything.`}${back}`;
   }
-  const out = [`${p.title}: your share is ${formatMoney(l.owesCents)}.`, ''];
+  const treat = l.treatCents ?? 0;
+  const share = `${p.title}: your share is ${formatMoney(l.owesCents - treat)}${treat ? `, plus ${formatMoney(treat)} to treat ${p.hostName}` : ''}`;
+  const out = [!early ? `${share}${treat ? `. That's ${formatMoney(l.owesCents)}` : ''}.` : left > 0 ? `${share}, so ${formatMoney(left)} is left.` : left === 0 ? `${share}, and you're all settled.` : `${share}.${back}`, ''];
   for (const i of l.items) out.push(`${i.name}${i.splitWays > 1 ? ` (split ${i.splitWays} ways)` : ''}: ${formatMoney(i.cents)}`);
   if (l.unclaimedCents) out.push(`Your part of unclaimed items: ${formatMoney(l.unclaimedCents)}`);
   if (l.taxCents) out.push(`Tax: ${formatMoney(l.taxCents)}`);
   if (l.tipCents) out.push(`Tip: ${formatMoney(l.tipCents)}`);
   if (l.coveredCents) out.push(`Treat from ${p.hostName}: -${formatMoney(l.coveredCents)}`);
-  const ways = payLinks(t.handles, l.owesCents, p.title).map((w) => `${w.label}: ${w.href}`);
+  if (treat) out.push(`Your treat for ${p.hostName}: ${formatMoney(treat)}`);
+  if (early) out.push(`Already chipped in: -${formatMoney(early)}`);
+  if (left <= 0) return out.join('\n');
+  const ways = payLinks(t.handles, left, p.title).map((w) => `${w.label}: ${w.href}`);
   if (t.handles.zelle) ways.push(`Zelle: ${t.handles.zelle}`);
   if (ways.length) out.push('', `Pay ${p.hostName}:`, ...ways);
   return out.join('\n');
@@ -340,7 +376,7 @@ export function wallToUtc(local        , tz        )         {
 }
 
 const icsTime = (ms        )         => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-const icsText = (s        )         => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const icsText = (s        )         => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
 /** Calendar lines may hold 75 bytes; longer ones continue on the next line after a space. */
 function icsFold(l        )         {

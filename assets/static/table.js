@@ -1,7 +1,7 @@
 // GitHub Pages edition: the host's table. It lives in this browser; links bring answers in and carry shares out.
 import { formatMoney, formatPercent, parseMoney, parsePercent } from '../core/money.js';
 import {
-  applyReply, decodeReply, decodeTable, encodeInvite, encodeTable, inviteMessage, MAX_GUESTS, MAX_ITEMS, nudgeMessage, removeGuest, seated, shareMessage, startBill,
+  applyReply, decodeReply, decodeTable, earlyFor, encodeInvite, encodeTable, inviteMessage, MAX_GUESTS, MAX_ITEMS, nudgeMessage, removeGuest, seated, shareMessage, startBill,
   tableLedger, whereLine,
 } from '../core/share.js';
 import { cleanHandle, formatWhen, isLocalDateTime, parseMenuText } from '../core/text.js';
@@ -152,7 +152,7 @@ function showTable(id, justTurnedOn = false) {
       ev.preventDefault();
       const name = guestName.value.trim();
       if (!name || t.guests.length >= MAX_GUESTS) return guestName.focus();
-      change((x) => x.guests.push({ id: newId('m-'), name, rsvp: 'yes', paid: false }));
+      change((x) => x.guests.push({ id: newId('m-'), name, rsvp: 'yes', paid: false, early: 0 }));
       guestName.value = '';
       guestName.focus();
     },
@@ -362,13 +362,17 @@ function showTable(id, justTurnedOn = false) {
     swap(shareList, lines.length && l.billSubtotalCents > 0 ? [
       ...lines.map((x) => {
         const paid = !!t.guests.find((y) => y.id === x.guestId)?.paid;
-        const state = x.coveredCents ? `${formatMoney(x.coveredCents)} on you` : !x.owesCents ? 'Nothing to pay' : paid ? 'Paid' : 'Not paid yet';
+        const early = earlyFor(t, x.guestId);
+        const left = x.owesCents - early;
+        const owed = left < 0 ? `You owe them ${formatMoney(-left)} back` : !x.owesCents ? 'Nothing to pay' : !left ? 'All settled' : paid ? 'Paid' : 'Not paid yet';
+        const treat = x.treatCents ? `Treating you to ${formatMoney(x.treatCents)} · ` : '';
+        const state = treat + (x.coveredCents ? [`${formatMoney(x.coveredCents)} on you`, left < 0 && owed].filter(Boolean).join(' · ') : early ? `${formatMoney(x.owesCents)} share, ${formatMoney(early)} already in · ${owed}` : owed);
         return h('li', { class: 'bill-row' },
-          h('div', { class: 'bill-head' }, h('div', { class: 'item-main' }, h('span', { class: 'item-name' }, x.name), h('span', { class: 'item-sub' }, state)), h('strong', { class: 'owes' }, formatMoney(x.owesCents))),
+          h('div', { class: 'bill-head' }, h('div', { class: 'item-main' }, h('span', { class: 'item-name' }, x.name), h('span', { class: 'item-sub' }, state)), h('strong', { class: 'owes' }, formatMoney(Math.max(0, left)))),
           h('div', { class: 'row' },
             h('button', { type: 'button', class: 'btn btn-sm btn-primary', 'data-key': `send-${x.guestId}`, 'aria-label': `Send ${x.name} their share`, onclick: () => send(shareMessage(t, x), shareStatus) }, 'Send'),
             h('button', { type: 'button', class: 'btn btn-sm btn-ghost', 'data-key': `copy-${x.guestId}`, 'aria-label': `Copy ${x.name}'s share`, onclick: () => copy(shareMessage(t, x), shareStatus) }, 'Copy'),
-            x.owesCents > 0 && h('button', {
+            left > 0 && h('button', {
               type: 'button', class: 'btn btn-sm btn-ghost', 'data-key': `paid-${x.guestId}`, 'aria-pressed': paid, 'aria-label': `${x.name} paid`,
               onclick: () => change((y) => { const z = y.guests.find((q) => q.id === x.guestId); if (z) z.paid = !z.paid; }),
             }, paid ? 'Paid ✓' : 'Mark paid')));
@@ -436,6 +440,8 @@ function showTable(id, justTurnedOn = false) {
     }, 'Split the bill with Kabu'));
 
   // --- put it together ---
+  inviteCard.dataset.part = 'invite';
+  keepCard.dataset.part = 'keep';
   const head = h('div', {});
   let headKey = '';
   function refresh() {

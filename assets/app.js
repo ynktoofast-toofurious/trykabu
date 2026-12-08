@@ -367,7 +367,7 @@ document.querySelectorAll('[data-wizard]').forEach((form) => {
     form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
   };
   const showError = (el) => {
-    errBox.textContent = MESSAGES[el.name] ?? 'Check this one.';
+    errBox.textContent = el.dataset.error ?? MESSAGES[el.name] ?? 'Check this one.';
     errBox.hidden = false;
     el.setAttribute('aria-invalid', 'true');
     errBox.classList.remove('is-shaking');
@@ -506,12 +506,14 @@ document.querySelectorAll('[data-wizard]').forEach((form) => {
     const kind = checked('occasion')?.closest('.occasion-card')?.querySelector('span')?.textContent ?? '';
     const state = input('venueState')?.selectedOptions?.[0]?.textContent ?? '';
     const split = val('billing') === 'split';
+    const taxStep = steps.findIndex((s) => s.querySelector('[name="tip"]'));
     const rows = [
       ['Plan', [kind, val('title')].filter(Boolean).join(' · '), stepOf('The plan')], ['Host', val('hostName'), stepOf('The host')], ['When', when(), stepOf('The when')],
       ['Where', [val('venueName'), [val('venueCity'), val('venueState') === 'XX' ? state : val('venueState')].filter(Boolean).join(', ')].filter(Boolean).join(' · '), stepOf('The where')],
-      ['Seats', val('capacity'), stepOf('The table')], ['Vibe', vibe, stepOf('The vibe')],
-      ['Bill', split ? 'Kabu splits it' : 'Just the invite', stepOf('The bill')],
-      ...(split ? [['Tax and tip', `${val('tax') ? `${val('tax').replace(/%$/, '')}% tax` : 'Tax from the venue'} · ${val('tip').replace(/%$/, '')}% tip`, stepOf('Tax and tip')]] : []),
+      ...(form.dataset.menu ? [['Menu', form.dataset.menu, stepOf('The menu')]] : []),
+      ['Seats', val('capacity'), stepOf('The table')], ['Vibe', [vibe, checked('tone')?.dataset.short].filter(Boolean).join(' · '), stepOf('The vibe')],
+      ['Bill', checked('billing')?.dataset.short ?? (split ? 'Kabu splits it' : 'Just the invite'), stepOf('The bill')],
+      ...(split ? [['Tax and tip', `${val('tax') ? `${val('tax').replace(/%$/, '')}% tax` : 'Tax from the venue'} · ${val('tip').replace(/%$/, '')}% tip`, taxStep]] : []),
     ];
     for (const [label, value, at] of rows) {
       const li = document.createElement('li');
@@ -536,7 +538,7 @@ document.querySelectorAll('[data-wizard]').forEach((form) => {
   const focusStep = (step) => {
     const control = step.querySelector('[data-theme-picker]') || step === steps[last]
       ? null
-      : step.querySelector('input:not([type="hidden"]):not([type="radio"]):not([type="color"]), select') ?? step.querySelector('input[type="radio"]:checked');
+      : [...step.querySelectorAll('input:not([type="hidden"]):not([type="radio"]):not([type="color"]):not([type="file"]), select')].find((el) => el.offsetParent) ?? step.querySelector('input[type="radio"]:checked');
     (control ?? step.querySelector('legend')).focus({ preventScroll: true });
   };
 
@@ -560,7 +562,7 @@ document.querySelectorAll('[data-wizard]').forEach((form) => {
     logo?.classList.toggle('is-full', index === last);
     back.hidden = pos === 0;
     next.hidden = index === last;
-    next.textContent = nextShown(index, 1) === last ? 'Take a last look' : steps[index].dataset.next ?? 'Next';
+    next.textContent = steps[index].dataset.next ?? (nextShown(index, 1) === last ? 'Take a last look' : 'Next');
     if (push) history.pushState({ wiz: index }, '');
     if (focus) focusStep(steps[index]);
     if (scroll) {

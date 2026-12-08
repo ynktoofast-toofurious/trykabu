@@ -1,7 +1,7 @@
 // GitHub Pages edition: the guest's invite. The plan is in the link, after the "#".
-import { calendarFile, decodeInvite, encodeReply, replyMessage, whereLine } from '../core/share.js';
+import { decodeInvite, encodeReply, replyMessage, whereLine } from '../core/share.js';
 import { formatWhen } from '../core/text.js';
-import { copy, cover, h, newId, root, send, tableUrl, useTheme } from './dom.js';
+import { calendarButton, copy, cover, h, newId, root, send, tableUrl, useTheme } from './dom.js';
 import { loadAnswer, loadTable, saveAnswer } from './store.js';
 
 const view = document.querySelector('[data-view]');
@@ -11,20 +11,6 @@ function broken() {
     h('h1', { class: 'display' }, 'This invite is missing a piece.'),
     h('p', { class: 'muted' }, 'The link may have been cut off on the way. Ask your host to send it again, then open the whole link.'),
     h('p', {}, h('a', { class: 'btn btn-primary', href: root.pathname }, 'Go to Try Kabu'))));
-}
-
-function calendarButton(plan) {
-  return h('button', {
-    type: 'button', class: 'btn btn-ghost',
-    onclick: () => {
-      const url = URL.createObjectURL(new Blob([calendarFile(plan, Date.now())], { type: 'text/calendar' }));
-      const a = h('a', { href: url, download: 'invite.ics' });
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 30_000);
-    },
-  }, 'Add to calendar');
 }
 
 function show(plan) {
