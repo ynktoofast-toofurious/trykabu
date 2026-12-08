@@ -3,9 +3,9 @@
    stylesheet (/themes/...) loads after this file and overrides the same variables.
    Fonts: drop the OFL woff2 files into src/web/fonts/ (see docs/BRAND.md); system fallbacks otherwise. */
 
-@font-face { font-family: 'Fraunces'; src: url('../assets/fonts/Fraunces-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Unbounded'; src: url('../assets/fonts/Unbounded-Variable.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: 'Inter'; src: url('../assets/fonts/Inter-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Unbounded'; src: url('fonts/Unbounded-Variable.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -328,6 +328,7 @@ main.landing { position: relative; min-height: 100vh; min-height: 100svh; overfl
   .landing-end { grid-column: 1 / -1; grid-row: 10; z-index: 1; margin-inline: calc(-1 * clamp(24px, 4vw, 64px)); padding: 12svh 14px 14px; }
   .end-panel { padding: 56px clamp(32px, 5vw, 80px) 0; }
   .end-links { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+  .end-links-few { grid-template-columns: repeat(3, minmax(0, 220px)); }
   .end-floor { --floor: min(16vw, 217px); margin-inline: calc(-1 * clamp(32px, 5vw, 80px)); }
   .end-legal { padding-inline: 24px; }
 }
@@ -501,3 +502,33 @@ html:has(main.landing) { scroll-padding-top: 72px; }
   75%, 93% { transform: translateY(-3.9em); } 100% { transform: translateY(-5.2em); }
 }
 @media (prefers-reduced-motion: no-preference) { .cta-words { animation: kabu-ticker 10s cubic-bezier(.7,0,.2,1) 1.6s infinite; } }
+
+/* ---------- GitHub Pages edition: the browser-run invite and table, help and legal pages ---------- */
+.view { gap: 22px; }
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.92rem; }
+.add-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.add-line-2 { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto; }
+.item-tools { display: flex; flex-shrink: 0; }
+.bill-row { display: flex; flex-direction: column; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.bill-row:last-child { border-bottom: 0; }
+.bill-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bill-head .btn-link { flex-shrink: 0; }
+.chip-all { border-style: dashed; }
+.owes { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.view h2:focus { outline: none; }
+[aria-invalid="true"] { border-color: var(--accent); }
+/* These lists redraw on every tap, so they must not replay their entrance. */
+.view .item-row { animation: none; }
+.view .field small { font-weight: 400; }
+.view .stack > .hint:empty { margin-top: calc(-1 * var(--gap)); }
+@media (max-width: 360px) {
+  html[data-static] .segmented button { min-width: 44px; padding: 0 8px; }
+  .add-line-2 { grid-template-columns: minmax(0, 1fr) auto; }
+  .add-line-2 > :first-child { grid-column: 1 / -1; }
+}
+.foot-links { display: flex; justify-content: center; gap: 4px 20px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose { display: flex; flex-direction: column; gap: 12px; max-width: 62ch; }
+.prose h2 { margin-top: 16px; }
+.prose ul, .prose ol { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+html[data-static]:not(.js) .mode-toggle, html[data-static]:not(.js) .wiz-form { display: none; }

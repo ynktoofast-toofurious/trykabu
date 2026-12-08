@@ -1,0 +1,5 @@
+/* Kabu theme: Y2K Chrome */
+:root{--font-display:ui-monospace, 'SF Mono', Menlo, Consolas, monospace;--bw:2px;--bw-cover:3px;--tilt:-3deg;--display-weight:800;--radius:20px;--shadow:6px 6px 0 var(--pop);--hover-shadow:3px 3px 0 var(--ink)}
+:root,:root[data-mode="light"]{color-scheme:light;--bg:#EEF1F5;--surface:#FFFFFF;--ink:#12161C;--muted:#4C5563;--line:#D3D9E2;--accent:#00C2FF;--accent-ink:#001A24;--pop:#FF3EA5;--pop-ink:#1A0010}
+:root[data-mode="dark"]{color-scheme:dark;--bg:#0D1117;--surface:#161B22;--ink:#E8EDF2;--muted:#A3ADBA;--line:#2A323D;--accent:#00C2FF;--accent-ink:#001A24;--pop:#FF3EA5;--pop-ink:#1A0010}
+@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#0D1117;--surface:#161B22;--ink:#E8EDF2;--muted:#A3ADBA;--line:#2A323D;--accent:#00C2FF;--accent-ink:#001A24;--pop:#FF3EA5;--pop-ink:#1A0010}}

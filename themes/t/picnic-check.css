@@ -1,0 +1,5 @@
+/* Kabu theme: Picnic Check */
+:root{--font-display:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Varela Round', system-ui, sans-serif;--bw:2px;--bw-cover:3px;--tilt:-3deg;--display-weight:800;--radius:20px;--shadow:6px 6px 0 var(--pop);--hover-shadow:3px 3px 0 var(--ink)}
+:root,:root[data-mode="light"]{color-scheme:light;--bg:#FFF9F5;--surface:#FFFFFF;--ink:#2A0D0D;--muted:#6B4545;--line:#F2DCDC;--accent:#C72222;--accent-ink:#FFFFFF;--pop:#F77F00;--pop-ink:#2A0D0D}
+:root[data-mode="dark"]{color-scheme:dark;--bg:#1D0A0A;--surface:#2A1111;--ink:#FFF1F1;--muted:#E0B7B7;--line:#4A2222;--accent:#FF5C5C;--accent-ink:#1D0A0A;--pop:#FFB703;--pop-ink:#1D0A0A}
+@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#1D0A0A;--surface:#2A1111;--ink:#FFF1F1;--muted:#E0B7B7;--line:#4A2222;--accent:#FF5C5C;--accent-ink:#1D0A0A;--pop:#FFB703;--pop-ink:#1D0A0A}}

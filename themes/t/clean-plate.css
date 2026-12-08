@@ -1,0 +1,5 @@
+/* Kabu theme: Clean Plate */
+:root{--font-display:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;--bw:1.5px;--bw-cover:0px;--tilt:0deg;--display-weight:600;--radius:22px;--shadow:0 22px 48px -26px color-mix(in srgb, var(--ink) 60%, transparent);--hover-shadow:0 10px 22px -12px color-mix(in srgb, var(--ink) 55%, transparent)}
+:root,:root[data-mode="light"]{color-scheme:light;--bg:#FFFFFF;--surface:#F6F6F4;--ink:#111111;--muted:#555555;--line:#E5E5E2;--accent:#111111;--accent-ink:#FFFFFF;--pop:#E5E5E2;--pop-ink:#111111}
+:root[data-mode="dark"]{color-scheme:dark;--bg:#0E0E0E;--surface:#1A1A1A;--ink:#F2F2F2;--muted:#A8A8A8;--line:#2E2E2E;--accent:#F2F2F2;--accent-ink:#0E0E0E;--pop:#2E2E2E;--pop-ink:#F2F2F2}
+@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#0E0E0E;--surface:#1A1A1A;--ink:#F2F2F2;--muted:#A8A8A8;--line:#2E2E2E;--accent:#F2F2F2;--accent-ink:#0E0E0E;--pop:#2E2E2E;--pop-ink:#F2F2F2}}

@@ -1,0 +1,5 @@
+/* Kabu theme: Birthday Cake */
+:root{--font-display:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Varela Round', system-ui, sans-serif;--bw:2px;--bw-cover:3px;--tilt:-3deg;--display-weight:800;--radius:20px;--shadow:6px 6px 0 var(--pop);--hover-shadow:3px 3px 0 var(--ink)}
+:root,:root[data-mode="light"]{color-scheme:light;--bg:#FFF5FA;--surface:#FFFFFF;--ink:#2E1424;--muted:#6E4A5F;--line:#F7D9E8;--accent:#FF6FB5;--accent-ink:#2E1424;--pop:#7FD8FF;--pop-ink:#0E2A36}
+:root[data-mode="dark"]{color-scheme:dark;--bg:#22101A;--surface:#301826;--ink:#FFF0F7;--muted:#E2B9CF;--line:#4A2A3C;--accent:#FF6FB5;--accent-ink:#22101A;--pop:#7FD8FF;--pop-ink:#0E2A36}
+@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#22101A;--surface:#301826;--ink:#FFF0F7;--muted:#E2B9CF;--line:#4A2A3C;--accent:#FF6FB5;--accent-ink:#22101A;--pop:#7FD8FF;--pop-ink:#0E2A36}}

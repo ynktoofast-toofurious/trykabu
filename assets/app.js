@@ -2,9 +2,17 @@
 // Rules: no innerHTML, no eval, no third-party code. DOM is changed with textContent/attributes only.
 
 const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
+// The GitHub Pages edition has no server: scripts in src/web/static/ answer instead of fetches and form posts.
+const isStatic = document.documentElement.hasAttribute('data-static');
+const local = globalThis.kabuStatic ?? null;
+const siteRoot = new URL('../', import.meta.url).pathname;
 
 // 1. Appearance: switch instantly, persist in the background.
 document.querySelectorAll('[data-mode-form]').forEach((form) => {
+  if (isStatic) {
+    const now = document.documentElement.getAttribute('data-mode');
+    form.querySelectorAll('button[name="mode"]').forEach((b) => b.setAttribute('aria-pressed', String(b.value === now)));
+  }
   form.addEventListener('click', async (ev) => {
     const btn = ev.target instanceof Element ? ev.target.closest('button[name="mode"]') : null;
     if (!btn) return;
@@ -12,6 +20,10 @@ document.querySelectorAll('[data-mode-form]').forEach((form) => {
     const mode = btn.getAttribute('value');
     document.documentElement.setAttribute('data-mode', mode);
     form.querySelectorAll('button[name="mode"]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    if (isStatic) {
+      try { localStorage.setItem('kabu.mode', mode); } catch { /* storage is blocked: it lasts for this page */ }
+      return;
+    }
     const body = new URLSearchParams({ _csrf: csrf, mode });
     try {
       await fetch('/prefs/mode', { method: 'POST', body, headers: { 'x-requested-with': 'kabu' }, credentials: 'same-origin' });
@@ -61,10 +73,12 @@ document.querySelectorAll('[data-theme-picker]').forEach((picker) => {
       const font = form.querySelector('select[name="font"]').value;
       const pattern = form.querySelector('select[name="pattern"]').value;
       if (!(font in fontsAndPatterns)) return;
-      link.setAttribute('href', `/themes/preview.css?accent=${encodeURIComponent(accent)}&pop=${encodeURIComponent(pop)}&font=${encodeURIComponent(font)}&pattern=${encodeURIComponent(pattern)}`);
+      if (local) local.previewTheme({ accent: `#${accent}`.toUpperCase(), pop: `#${pop}`.toUpperCase(), font, pattern });
+      else link.setAttribute('href', `/themes/preview.css?accent=${encodeURIComponent(accent)}&pop=${encodeURIComponent(pop)}&font=${encodeURIComponent(font)}&pattern=${encodeURIComponent(pattern)}`);
       document.body.setAttribute('data-pattern', pattern);
     } else {
-      link.setAttribute('href', `/themes/t/${encodeURIComponent(id)}.css`);
+      local?.previewTheme(null);
+      link.setAttribute('href', `${siteRoot}themes/t/${encodeURIComponent(id)}.css`);
       document.body.setAttribute('data-pattern', chosen.closest('.theme-card')?.getAttribute('data-pattern') ?? document.body.getAttribute('data-pattern') ?? 'none');
     }
   };
@@ -454,8 +468,12 @@ document.querySelectorAll('[data-wizard]').forEach((form) => {
     taxFor = key;
     taxNote.textContent = 'Looking up the tax for the venue…';
     try {
-      const res = await fetch(`/api/tax?city=${encodeURIComponent(city)}&state=${encodeURIComponent(state)}&zip=${encodeURIComponent(val('venueZip'))}`, { credentials: 'same-origin', headers: { accept: 'application/json' } });
-      const data = res.ok ? await res.json() : null;
+      const ask = async () => {
+        if (local) return local.lookupTax({ city, state, zip: val('venueZip') });
+        const res = await fetch(`/api/tax?city=${encodeURIComponent(city)}&state=${encodeURIComponent(state)}&zip=${encodeURIComponent(val('venueZip'))}`, { credentials: 'same-origin', headers: { accept: 'application/json' } });
+        return res.ok ? await res.json() : null;
+      };
+      const data = await ask();
       if (taxFor !== key || !data) return;
       taxNote.textContent = [data.label, data.note].filter(Boolean).join(' ');
       if (taxAuto && typeof data.percent === 'string') {
@@ -582,6 +600,15 @@ document.querySelectorAll('[data-wizard]').forEach((form) => {
         ev.preventDefault();
         go(i, { dir: 'back' });
         showError(bad);
+        return;
+      }
+    }
+    if (isStatic) {
+      ev.preventDefault();
+      const problem = local ? local.create(new URLSearchParams(new FormData(form))) : 'The planner did not load. Reload the page and try again.';
+      if (problem) {
+        errBox.textContent = problem;
+        errBox.hidden = false;
         return;
       }
     }

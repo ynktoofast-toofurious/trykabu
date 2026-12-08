@@ -1,0 +1,5 @@
+/* Kabu theme: Disco Nap */
+:root{--font-display:'Unbounded', 'Archivo Black', 'Arial Black', system-ui, sans-serif;--bw:2px;--bw-cover:3px;--tilt:-3deg;--display-weight:800;--radius:20px;--shadow:6px 6px 0 var(--pop);--hover-shadow:3px 3px 0 var(--ink)}
+:root,:root[data-mode="light"]{color-scheme:light;--bg:#F6F0FF;--surface:#FFFFFF;--ink:#1A0F2E;--muted:#5B4A78;--line:#E2D6F5;--accent:#7B1FD1;--accent-ink:#FFFFFF;--pop:#FFD23F;--pop-ink:#1A0F2E}
+:root[data-mode="dark"]{color-scheme:dark;--bg:#140B24;--surface:#21153A;--ink:#F4EEFF;--muted:#BFB0DD;--line:#3A2C57;--accent:#C77DFF;--accent-ink:#140B24;--pop:#FFD23F;--pop-ink:#140B24}
+@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#140B24;--surface:#21153A;--ink:#F4EEFF;--muted:#BFB0DD;--line:#3A2C57;--accent:#C77DFF;--accent-ink:#140B24;--pop:#FFD23F;--pop-ink:#140B24}}

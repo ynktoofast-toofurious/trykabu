@@ -1,0 +1,5 @@
+/* Kabu theme: Bach Energy */
+:root{--font-display:'Unbounded', 'Archivo Black', 'Arial Black', system-ui, sans-serif;--bw:2px;--bw-cover:3px;--tilt:-3deg;--display-weight:800;--radius:20px;--shadow:6px 6px 0 var(--pop);--hover-shadow:3px 3px 0 var(--ink)}
+:root,:root[data-mode="light"]{color-scheme:light;--bg:#FFF0F8;--surface:#FFFFFF;--ink:#1A0A12;--muted:#6A3E55;--line:#F7D2E6;--accent:#FF1F8E;--accent-ink:#1A0A12;--pop:#141414;--pop-ink:#FFFFFF}
+:root[data-mode="dark"]{color-scheme:dark;--bg:#170711;--surface:#240C1B;--ink:#FFEAF5;--muted:#E6B3CF;--line:#43203A;--accent:#FF1F8E;--accent-ink:#170711;--pop:#FFFFFF;--pop-ink:#170711}
+@media (prefers-color-scheme: dark){:root[data-mode="system"]{color-scheme:dark;--bg:#170711;--surface:#240C1B;--ink:#FFEAF5;--muted:#E6B3CF;--line:#43203A;--accent:#FF1F8E;--accent-ink:#170711;--pop:#FFFFFF;--pop-ink:#170711}}
