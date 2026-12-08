@@ -5,3 +5,12 @@
 body { margin: 0; background: var(--bg); color: var(--ink); }
 main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; }
 h1 { margin: 0; font: 600 clamp(2.2rem, 9vw, 4.5rem)/1.1 'Soon', Georgia, serif; letter-spacing: -0.01em; text-align: center; }
+main:has(form) { align-content: center; gap: 20px; }
+form { display: grid; gap: 10px; width: min(320px, 100%); font: 400 1rem/1.4 system-ui, sans-serif; }
+label { font-weight: 600; }
+input, button { min-height: 48px; border-radius: 14px; border: 2px solid var(--ink); font: inherit; padding: 0 16px; }
+input { background: transparent; color: var(--ink); }
+button { background: var(--ink); color: var(--bg); font-weight: 600; cursor: pointer; }
+button:disabled { opacity: 0.6; }
+:focus-visible { outline: 3px solid #C2331C; outline-offset: 3px; }
+form p { margin: 0; min-height: 1.4em; }
